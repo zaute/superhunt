@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Superhunt</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; color: #fff; }
+  canvas { display: block; }
+  #scope { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .15s;
+    background: radial-gradient(circle at center, transparent 0, transparent 34vmin, #000 34.4vmin); }
+  #scope.on { opacity: 1; }
+  #scope::before, #scope::after { content: ''; position: absolute; background: rgba(0,0,0,.85); }
+  #scope::before { left: 50%; top: calc(50% - 34vmin); width: 2px; height: 68vmin; margin-left: -1px; }
+  #scope::after { top: 50%; left: calc(50% - 34vmin); height: 2px; width: 68vmin; margin-top: -1px; }
+  #dot { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgba(255,255,255,.7); pointer-events: none; }
+  #bar { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 10px 16px; text-shadow: 0 1px 3px #000; pointer-events: none; font-size: 18px; }
+  #mission { text-align: center; flex: 1; }
+  #label { position: fixed; left: 50%; top: calc(50% + 37vmin); transform: translateX(-50%); font-size: 22px; text-shadow: 0 1px 4px #000; pointer-events: none; text-align: center; }
+  #ring { position: fixed; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; pointer-events: none; display: none; }
+  #msg { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); font-size: 26px; font-weight: 600; text-shadow: 0 2px 6px #000; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  #overlay { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  #overlay h1 { margin: 0 0 8px; font-size: 42px; }
+  #overlay p { max-width: 560px; line-height: 1.5; margin: 6px 0; }
+  .hide { display: none !important; }
+  #prompt { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); font-size: 22px; text-shadow: 0 2px 6px #000; pointer-events: none; text-align: center; }
+  #fade, #hurt { position: fixed; inset: 0; pointer-events: none; opacity: 0; }
+  #fade { background: #000; transition: opacity 1s; }
+  #hurt { background: radial-gradient(circle, transparent 40%, rgba(200,0,0,.75)); transition: opacity .6s; }
+</style>
+</head>
+<body>
+<div id="scope"></div>
+<div id="dot"></div>
+<div id="ring"></div>
+<div id="bar">
+  <div id="left"></div>
+  <div id="mission"></div>
+  <div id="right"></div>
+</div>
+<div id="label"></div>
+<div id="msg"></div>
+<div id="prompt"></div>
+<div id="hurt"></div>
+<div id="fade"></div>
+<div id="overlay">
+  <h1 id="title">Superhunt</h1>
+  <p id="text"></p>
+  <p><b>Klikk for å starte</b></p>
+</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
